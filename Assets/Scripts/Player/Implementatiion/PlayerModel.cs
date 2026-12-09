@@ -11,4 +11,4 @@ namespace Sasha19.Entity.MyPlayer
             Debug.Log(reactivePlayerData.Value.StatsState.CurrentHp);
         }
     }
-}
+}       

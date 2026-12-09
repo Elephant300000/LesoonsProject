@@ -20,7 +20,7 @@ public class MovementPlayerInput : IInitializable, IDisposable
         _onMove.started -= OnStartedMove;
         _onJump.performed -= OnJump;
     }
-
+            
     public void Initialize()
     {
         _onMove = _playerInput.actions["Move"];
@@ -38,7 +38,7 @@ public class MovementPlayerInput : IInitializable, IDisposable
     private void OnStartedMove(InputAction.CallbackContext ctx)
     {
         MessageBroker.Publish(ctx.ReadValue<Vector2>());
-
+        
     }
     private void OnStopedMove(InputAction.CallbackContext ctx)
     {

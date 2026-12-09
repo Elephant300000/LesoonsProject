@@ -17,9 +17,10 @@ namespace Lucky38.MyCamera
 
         public float CollisionPadding => collisionPadding;
 
-        public bool TryResolveZoom(
+ 
+               public bool TryResolveZoom(
             Vector3 lookOrigin,
-            Vector3 rayDirection,
+            Vector3 rayDirection,   
             float desiredZoom,
             float maxRayDistance,
             out float resolvedZoom)

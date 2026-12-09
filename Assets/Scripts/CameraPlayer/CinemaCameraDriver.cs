@@ -67,11 +67,11 @@ namespace Lucky38.MyCamera
 
         public Transform LookTarget => lookTarget;
 
-        public float CollisionPadding =>
+        public float CollisionPadding =>         
             _collisionComponent != null ? _collisionComponent.CollisionPadding : 0.5f;
 
         [Inject]
-        public void Construct(ICinemaCameraControl control, ICinemaCameraCollision collision)
+        public void Construct(ICinemaCameraControl control, ICinemaCameraCollision collision)   
         {
             _control = control;
             _collision = collision;

@@ -1,5 +1,3 @@
-using Lucky38.UnitReact.Core;
-using System;
 using UnityEngine;
 using Zenject;
 
@@ -8,7 +6,7 @@ namespace Lucky38.MyCamera
     /// <summary>
     /// Owns zoom / rotate / move for the cinema orbit camera.
     /// </summary>
-    public sealed class CinemaCameraControlService : ICinemaCameraControl, IInitializable, IDisposable
+    internal sealed class CinemaCameraControlService : ICinemaCameraControl, ILateTickable
     {
         private ICinemaCameraRig _rig;
         private Transform _lookTarget;
@@ -23,7 +21,12 @@ namespace Lucky38.MyCamera
         private float _zoomVelocity;
         private bool _collisionHit;
         private bool _lookEnabled = true;
-        private CompositeDisposable _subscribers = new();
+        private ICameraInput _camera;
+
+        public CinemaCameraControlService(ICameraInput camera)
+        {
+            _camera = camera;
+        }
 
         public void Bind(ICinemaCameraRig rig)
         {
@@ -152,22 +155,22 @@ namespace Lucky38.MyCamera
             return Vector3.SignedAngle(cameraZ, characterZ, Vector3.up);
         }
 
-        private void TickRotationInput(DeltaEventData data)
+        private void TickRotationInput(Vector2 delta)
         {
 
             var settings = _rig.Settings;
-            _mouseX += data.DeltaMouse.x * settings.mouseSensitivity;
-            _mouseY -= data.DeltaMouse.y * settings.mouseSensitivity;
+            _mouseX += delta.x * settings.mouseSensitivity;
+            _mouseY -= delta.y * settings.mouseSensitivity;
             _mouseY = Mathf.Clamp(_mouseY, settings.minPitchAngle, settings.maxPitchAngle);
             _rotationInput = new Vector3(_mouseY, _mouseX, 0f);
         }
 
-        private void TickZoomInput(ZoomEventData data)
+        private void TickZoomInput(Vector2 zoom)
         {
             var settings = _rig.Settings;
-            if (Mathf.Abs(data.Zoom.y) > 0.01f)
+            if (Mathf.Abs(zoom.y) > 0.01f)
             {
-                _originZoom -= data.Zoom.y * settings.zoomSpeed;
+                _originZoom -= zoom.y * settings.zoomSpeed;
                 _originZoom = Mathf.Clamp(_originZoom, settings.minDistance, settings.maxDistance);
             }
 
@@ -187,15 +190,13 @@ namespace Lucky38.MyCamera
             return eulerX;
         }
 
-        public void Initialize()
-        {
-            MessageBroker.Receive<DeltaEventData>().Subscribe(TickRotationInput).AddTo(_subscribers);
-            MessageBroker.Receive<ZoomEventData>().Subscribe(TickZoomInput).AddTo(_subscribers);
-        }
 
-        public void Dispose()
+
+
+        public void LateTick()
         {
-            _subscribers.Dispose();
+            TickRotationInput(_camera.GetDelta());
+            TickZoomInput(_camera.GetScroll());
         }
     }
 }

@@ -1,4 +1,7 @@
+using Lucky38.UnitReact.Core;
 using Sasha19.MainShared.Configs;
+using Sasha19.Shared.EventData;
+using System;
 using System.Runtime.CompilerServices;
 using UnityEngine;
 using Zenject;
@@ -31,14 +34,17 @@ namespace Sasha19.Entity.MyPlayer
 
     }
 
-    internal class PlayerHp : IInitializable, IPlayerStatProvaider, IDamageRecipient
+    internal class PlayerHp : IInitializable, IPlayerStatProvaider, IDamageRecipient, IDisposable
     {
         private readonly IPlayerModel _playerModel;
         private readonly IPlayerStatsConfig _playerStatsConfig;
+        private readonly int _ownerId = 0;
         public float _currentHp { get; private set; }
 
         public float _maxHp { get; private set; }
-       
+
+        private IDisposable _damageSubscription;
+
         public PlayerHp(IPlayerModel playerModel, IPlayerStatsConfig playerStatsConfig)
         {
             _playerModel = playerModel;
@@ -49,6 +55,8 @@ namespace Sasha19.Entity.MyPlayer
         {
             _currentHp = _playerModel.reactivePlayerData.Value.StatsState.CurrentHp;
             _maxHp = _playerStatsConfig.playerStats.MaxHp;
+            _damageSubscription = FastEventHubRx.Receive<EnemyCombatData>().Where(data => data.OwnerId == _ownerId).Subscribe(DamageReceive);
+
         }
 
         void IDamageRecipient.TakeDamage(float changetHp)
@@ -57,8 +65,17 @@ namespace Sasha19.Entity.MyPlayer
             var newPlData = _playerModel.reactivePlayerData.Value.With(new StatsState(_currentHp - changetHp, _maxHp));
             _playerModel.UpdatePlayerData(newPlData);
         }
+        public void DamageReceive(EnemyCombatData data)
+        {
+            var receipient = data.Hit.collider.gameObject.GetComponent<IDamageRecipient>();
+            if (receipient == null) return;
+            receipient.TakeDamage(data.Damage);
+        }
 
-     
+        public void Dispose()
+        {
+            _damageSubscription.Dispose();
+        }
     }
     public interface IPlayerStatProvaider
     {
