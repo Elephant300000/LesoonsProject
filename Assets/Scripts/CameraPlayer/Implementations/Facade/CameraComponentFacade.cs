@@ -12,27 +12,31 @@ namespace Sasha19.MainCamera
     /// </summary>
     public sealed class CameraComponentFacade : MonoBehaviour, ICameraComponentFacade
     {
-        [SerializeField] private Transform _lookTarget;
-        [SerializeField] private CinemaCameraCollision _cameraCollision;
+        [SerializeField] private Transform _lookTarget; 
          
         [Inject]
         public void Construct(
             ICameraPropertySettings cameraSettings, 
             ICameraMouseInputCommand mouseCommand, 
+            ICameraCollisionCommand cameraCollision,
             ICameraPlayerInput cameraInput,
             ICameraPlayreDrive cameraDrive)
         {
             CameraSettings = cameraSettings; 
             MouseInputCommand = mouseCommand;
+            CameraCollision = cameraCollision;
             CameraInput = cameraInput; 
             CameraDrive = cameraDrive;
 
             if(CameraDrive is not CameraPlayreDrive drive)
                 throw new MissingReferenceException("CameraPlayreDrive is not assigned.");
+             
+            if (_lookTarget == null)
+                throw new MissingReferenceException("Camera look target is not assigned.");
 
             drive.BindCameraDriveTarget(_lookTarget, transform);
         }
-         
+        public ICameraCollisionCommand CameraCollision { get; private set; }
         public ICameraPropertySettings CameraSettings { get; private set; } 
         public ICameraMouseInputCommand MouseInputCommand { get; private set; } 
         public ICameraPlayerInput CameraInput { get; private set; }
@@ -40,16 +44,7 @@ namespace Sasha19.MainCamera
 
 
         private void Start()
-        {
-            if (_cameraCollision == null)
-                _cameraCollision = GetComponent<CinemaCameraCollision>();
-
-            if (_cameraCollision == null)
-                throw new MissingReferenceException("CinemaCameraCollision is not assigned.");
-
-            if (_lookTarget == null)
-                throw new MissingReferenceException("Camera look target is not assigned.");
-
+        {  
             Cursor.lockState = CursorLockMode.Locked;
         }
 
@@ -58,14 +53,14 @@ namespace Sasha19.MainCamera
             var scroll = CameraInput.GetScroll();
             var delta = CameraInput.GetDelta();
 
-            MouseInputCommand.MouseScroll(scroll);
-            MouseInputCommand.MouseDelta(delta);
+            MouseInputCommand?.MouseScroll(scroll);
+            MouseInputCommand?.MouseDelta(delta);
 
             if (_lookTarget == null)
                 return;
-            CameraDrive.FollowCamera();
-            CameraDrive.RotateCamera();
-            CameraDrive.ZoomCamera();
+            CameraDrive?.FollowCamera();
+            CameraDrive?.RotateCamera();
+            CameraDrive?.ZoomCamera();
         }
          
     }

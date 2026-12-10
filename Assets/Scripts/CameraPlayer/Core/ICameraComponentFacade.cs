@@ -21,5 +21,7 @@ namespace Sasha19.MainCamera
 
         /// <summary>Applies follow, rotation and zoom to the camera transform.</summary>
         ICameraPlayreDrive CameraDrive { get; }
+
+        ICameraCollisionCommand CameraCollision {  get; }
     }
 }
