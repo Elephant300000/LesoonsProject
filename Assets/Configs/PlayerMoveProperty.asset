@@ -12,6 +12,6 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 743a442349790b144aee4fd19107c141, type: 3}
   m_Name: PlayerMoveProperty
   m_EditorClassIdentifier: MainShared::Sasha19.MainShared.Configs.PlayerMoveProperty
-  <Speed>k__BackingField: 51.6
-  <JumpForse>k__BackingField: 90.5
+  <Speed>k__BackingField: 30
+  <JumpForse>k__BackingField: 25
   <DamagePerHit>k__BackingField: 25.39

@@ -1,4 +1,4 @@
-namespace Sasha19.DataInterfases
+namespace Sasha19.MainShared
 {
     public interface IStepMarker
     {

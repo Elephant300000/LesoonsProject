@@ -1,5 +1,6 @@
 using Sasha19.Enums;
 using Sasha19.GameBootstrapper;
+using Sasha19.MainCamera;
 using UnityEngine;
 using UnityEngine.InputSystem;
 using Zenject;

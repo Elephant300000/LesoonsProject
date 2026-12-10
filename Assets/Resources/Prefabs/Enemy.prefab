@@ -12,8 +12,10 @@ GameObject:
   - component: {fileID: 1243260243951979007}
   - component: {fileID: 1245217073948479575}
   - component: {fileID: 5058031603784713657}
+  - component: {fileID: 2739036996173185378}
   - component: {fileID: 2002893901920493269}
   - component: {fileID: 1221855877648192972}
+  - component: {fileID: 1573008076495975700}
   m_Layer: 0
   m_Name: Enemy
   m_TagString: Untagged
@@ -115,6 +117,24 @@ BoxCollider:
   serializedVersion: 3
   m_Size: {x: 1, y: 1, z: 1}
   m_Center: {x: 0, y: 0, z: 0}
+--- !u!114 &2739036996173185378
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 4603663023696483246}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 08eca9f7688a0a24685b89133b020c8e, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Zenject::Zenject.GameObjectContext
+  _scriptableObjectInstallers: []
+  _monoInstallers:
+  - {fileID: 1573008076495975700}
+  _installerPrefabs: []
+  _autoRun: 1
+  _kernel: {fileID: 0}
 --- !u!114 &2002893901920493269
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -142,6 +162,18 @@ MonoBehaviour:
   _targetLayer:
     serializedVersion: 2
     m_Bits: 64
+--- !u!114 &1573008076495975700
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 4603663023696483246}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 5e144cf0901e9ba46a4a763b8cac6ce4, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Enemy::EnemyInstaller
 --- !u!1 &8739753914880086739
 GameObject:
   m_ObjectHideFlags: 0
