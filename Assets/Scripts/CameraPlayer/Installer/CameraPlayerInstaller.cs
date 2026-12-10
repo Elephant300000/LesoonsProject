@@ -1,19 +1,19 @@
-using Lucky38.MyCamera;
-using UnityEngine;
-using UnityEngine.InputSystem;
 using Zenject;
 
-public class CameraPlayerInstaller : Installer<CameraPlayerInstaller>
-{
 
-    public override void InstallBindings()
+namespace Sasha19.MainCamera
+{
+    /// <summary>
+    /// Scene-level camera installer. Camera bindings are registered by <see cref="CameraLocalInstaller"/>.
+    /// </summary>
+    public class CameraPlayerInstaller : Installer<CameraPlayerInstaller>
     {
-        Container.BindInterfacesAndSelfTo<CinemaCameraControlService>().FromNew().AsSingle();
-        Container.BindInterfacesAndSelfTo<CameraInput>().FromNew().AsSingle();
-        Container.BindInterfacesAndSelfTo<CinemaCameraDriver>().FromComponentInHierarchy().AsSingle();
-        Container.BindInterfacesAndSelfTo<CinemaCameraCollision>().FromComponentInHierarchy().AsSingle();
-        Container.BindInterfacesAndSelfTo<MainCameraTransformPose>().FromNew().AsSingle();
+
+        public override void InstallBindings()
+        {
         
 
+        }
     }
+
 }
