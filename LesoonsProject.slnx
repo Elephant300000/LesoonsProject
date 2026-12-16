@@ -1,0 +1,24 @@
+﻿<Solution>
+  <Project Path="CameraPlayer.csproj" />
+  <Project Path="Zenject.csproj" />
+  <Project Path="Zenject-IntegrationTests-Editor.csproj" />
+  <Project Path="UnitReact.csproj" />
+  <Project Path="Zenject-ReflectionBaking-Editor.csproj" />
+  <Project Path="Zenject-UnitTests-Editor.csproj" />
+  <Project Path="Zenject-Editor.csproj" />
+  <Project Path="Zenject-IntegrationTests.csproj" />
+  <Project Path="SubjectObserver.csproj" />
+  <Project Path="Player.csproj" />
+  <Project Path="TEST_SCR.csproj" />
+  <Project Path="MainShared.csproj" />
+  <Project Path="SaveTests.csproj" />
+  <Project Path="Zenject-TestFramework.csproj" />
+  <Project Path="Assembly-CSharp-Editor.csproj" />
+  <Project Path="Zenject-PoolMonitor-Editor.csproj" />
+  <Project Path="Enemy.csproj" />
+  <Project Path="EventReact.csproj" />
+  <Project Path="Assembly-CSharp.csproj" />
+  <Project Path="Infrastructure.csproj" />
+  <Project Path="Botstrapp.csproj" />
+  <Project Path="RegisterReposytoery.csproj" />
+</Solution>
