@@ -1,25 +1,26 @@
-using Sasha19.DataInterfases;
+using Sasha19.MainShared;
+using Sasha19.MainShared.Services;
 using UnityEngine;
 using Zenject;
+
+
 namespace Sasha.Entityes.Enemys
 {
 
     public class EnemyCompenent : MonoBehaviour, IEnemyCompenent
     {
         private Transform _myTr => transform;
-        public IComponentCacheHelper Cache { get; private set; }
-        private DiContainer _container;
+        public IComponentCacheHelper СacheComponent { get; private set; } 
 
         [Inject]
-        private void Construct(DiContainer container)
+        public void Construct(IComponentCacheHelper cacheComponent)
         {
-            _container = container;
-            Cache = _container.Instantiate<ComponentCacheHelper>(new object[] { this });
-            Cache.CacheByRef(transform);
+            СacheComponent = cacheComponent;
+            СacheComponent.CacheByRef(transform);
         }
     }
-    internal interface IEnemyCompenent
+    public interface IEnemyCompenent
     {
-        IComponentCacheHelper Cache { get; }
+        IComponentCacheHelper СacheComponent { get; }
     }
 }

@@ -1,13 +1,20 @@
 using Sasha.Entityes.Enemys;
+using Sasha19.MainShared;
+using System;
 using UnityEngine;
 using Zenject;
 
-public class EnemyInstaller : MonoInstaller
+public sealed class EnemyInstaller : MonoInstaller
 {
+    [SerializeField] private EnemyCompenent _enemyComponent;
+    [SerializeField] private EnemyFacade _enemyFacade;
     public override void InstallBindings()
     {
-        Container.BindInterfacesAndSelfTo<EnemyCompenent>().FromComponentInHierarchy().AsSingle();
-        Container.BindInterfacesAndSelfTo<FacedEnemy>().FromComponentInHierarchy().AsSingle();
-        Container.BindInterfacesAndSelfTo<EnemyCombat>().FromNew().AsSingle().NonLazy();
+        Container.BindInterfacesAndSelfTo<EnemyCompenent>().FromInstance(_enemyComponent).AsSingle();
+
+        Container.BindInterfacesAndSelfTo<EnemyFacade>().FromInstance(_enemyFacade).AsSingle();
+
+        Container.BindInterfacesAndSelfTo<ComponentCacheHelper>().FromNew().AsSingle().WithArguments(_enemyComponent);
+        Container.BindInterfacesAndSelfTo<EnemyCombat>().FromNew().AsSingle();
     }
 }

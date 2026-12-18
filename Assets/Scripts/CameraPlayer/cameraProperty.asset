@@ -1,0 +1,28 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: e2f3a4b5c6d7489ab1c2d3e4f5a6b7c8, type: 3}
+  m_Name: cameraProperty
+  m_EditorClassIdentifier: MainShared::Sasha19.MainShared.Configs.CameraPropertySettings
+  <CollisionLayers>k__BackingField:
+    serializedVersion: 2
+    m_Bits: 1
+  <CollisionPadding>k__BackingField: 0.5
+  <MouseSensitivity>k__BackingField: 0.1
+  <RotationLerpSpeed>k__BackingField: 9
+  <MinPitchAngle>k__BackingField: -70
+  <MaxPitchAngle>k__BackingField: 70
+  <ZoomSpeed>k__BackingField: 1
+  <ZoomSmoothTime>k__BackingField: 0.12
+  <MinDistance>k__BackingField: 1.5
+  <MaxDistance>k__BackingField: 10
+  <InitialZoom>k__BackingField: 5
+  <TransitionSpeed>k__BackingField: 8

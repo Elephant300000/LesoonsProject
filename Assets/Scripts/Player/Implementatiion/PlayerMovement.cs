@@ -13,10 +13,10 @@ namespace Sasha19.Entity.MyPlayer
         private bool _isInCollision;
         private Vector3 _moveAxis;
         private CompositeDisposable _subscribers = new();
-        private readonly IPlayerMoveProperty _moveProperty;
+        private readonly IPlayerMovePropertySettings _moveProperty;
 
         private Rigidbody _myRb;
-        public PlayerMovement([Inject(Id = ZenjectsId.PlayeRb)] Rigidbody myRb, IPlayerMoveProperty moveProperty)
+        public PlayerMovement([Inject(Id = ZenjectsId.PlayeRb)] Rigidbody myRb, IPlayerMovePropertySettings moveProperty)
         {
             _myRb = myRb;
             _moveProperty = moveProperty;
